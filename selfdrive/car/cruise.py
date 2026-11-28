@@ -65,6 +65,15 @@ class VCruiseHelper(VCruiseHelperSP):
         elif CS.cruiseState.speed == -1:
           self.v_cruise_kph = -1
           self.v_cruise_cluster_kph = -1
+
+      # Stock SCC is still the actuator (ICBM only presses buttons). The number on
+      # the comma must be the car's VSetDis, not a count of button edges. Counting
+      # edges desyncs the display: a dropped press moves the comma and not the car,
+      # and a 0.5 s hold is treated as +5 while this car steps +1 per short press.
+      if self.CP.pcmCruise and CS.cruiseState.enabled and CS.cruiseState.speed > 0:
+        car_kph = CS.cruiseState.speed * CV.MS_TO_KPH
+        self.v_cruise_kph = car_kph
+        self.v_cruise_cluster_kph = car_kph
     else:
       self.v_cruise_kph = V_CRUISE_UNSET
       self.v_cruise_cluster_kph = V_CRUISE_UNSET
