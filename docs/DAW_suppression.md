@@ -24,6 +24,11 @@ Two pops in one drive. Identical signature both times:
 
 - `DAW_SysSta` reached 1 **20.8 s before** the alert in seg 4 and only 0.8 s before in seg 10
   — the level-1 dwell is not fixed.
+- Level by segment across the route (13 rlog segments): `5 5 5 5` → seg 4 `1` (**pop**) →
+  `2` → `1` → `2/3` → `1` → `1` → seg 10 `1` (**pop**) → `1` → `1`. It drops from 5 to 1
+  inside seg 4 and never recovers to 5 for the rest of the drive.
+- The two pops are **44.7 min apart** (logMonoTime), i.e. the manual's minimum gap between
+  suggestions is being respected.
 - `CCNC_0x162`: **every** `FAULT_*` (incl. `FAULT_DAW`) stayed 0 through both — this is the
   real alert, not the "System Fail" state seen in 5 of the earlier routes.
 - `DAW_TimeRstReq` stays 0; `DAW_OptUsmSta` 0; `DAW_LVDA_OptUsmSta` 2; HBA untouched
